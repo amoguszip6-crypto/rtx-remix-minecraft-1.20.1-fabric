@@ -1,5 +1,22 @@
 # RTX Remix for Minecraft
 
+## Experimental Minecraft 1.20.1 Fabric port
+
+This branch adds a separate 1.20.1 target; it is **not yet verified to compile or launch**. The upstream release is designed for 1.21.1 and Java 21. The 1.20.1 target uses Java 17, Fabric Loader 0.15.11, and Fabric API 0.92.2+1.20.1, but rendering hooks, mixin descriptors, JNI/runtime integration, and in-game behavior still require build and runtime validation. Do not treat this branch as a playable release yet.
+
+Build/test the experimental target from Windows with JDK 17:
+
+```powershell
+.\\gradlew.bat build test "-PmcVersion=1.20.1" "-Ploader=fabric"
+```
+
+Run the Fabric development client after compilation:
+
+```powershell
+.\\gradlew.bat runClient "-PmcVersion=1.20.1" "-Ploader=fabric"
+```
+
+
 Play Minecraft Java Edition 1.21.1 with real-time path tracing on a GeForce RTX
 GPU, powered by NVIDIA RTX Remix.
 
