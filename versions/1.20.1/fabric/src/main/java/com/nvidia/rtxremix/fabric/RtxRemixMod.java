@@ -199,7 +199,7 @@ public final class RtxRemixMod implements ClientModInitializer {
                     outlineContext.blockState(),
                     outlineContext.entity(),
                     context.camera(),
-                    context.tickCounter().getGameTimeDeltaPartialTick(true));
+                    context.tickDelta());
             return true;
         });
     }
