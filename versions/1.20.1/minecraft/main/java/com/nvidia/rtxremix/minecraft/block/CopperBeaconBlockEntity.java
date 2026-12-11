@@ -6,7 +6,6 @@ package com.nvidia.rtxremix.minecraft.block;
 
 import com.nvidia.rtxremix.minecraft.light.BeaconBeam;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -382,8 +381,8 @@ public final class CopperBeaconBlockEntity extends BlockEntity
     }
 
     @Override
-    protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-        super.saveAdditional(nbt, registryLookup);
+    protected void saveAdditional(CompoundTag nbt) {
+        super.saveAdditional(nbt);
         nbt.putFloat(INTENSITY_KEY, intensityMultiplier);
         nbt.putFloat(CONE_ANGLE_KEY, coneAngle);
         nbt.putFloat(SATURATION_KEY, saturation);
@@ -396,13 +395,13 @@ public final class CopperBeaconBlockEntity extends BlockEntity
         pitch.writeNbt(pitchNbt);
         nbt.put(PITCH_KEY, pitchNbt);
         if (!dye.isEmpty()) {
-            nbt.put(DYE_KEY, dye.save(registryLookup));
+            nbt.put(DYE_KEY, dye.save(new CompoundTag()));
         }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-        super.loadAdditional(nbt, registryLookup);
+    protected void load(CompoundTag nbt) {
+        super.load(nbt);
         intensityMultiplier = finiteClamped(
                 nbt.contains(INTENSITY_KEY)
                         ? nbt.getFloat(INTENSITY_KEY)
@@ -447,13 +446,13 @@ public final class CopperBeaconBlockEntity extends BlockEntity
                     0L);
         }
         dye = nbt.get(DYE_KEY) != null
-                ? ItemStack.parse(registryLookup, nbt.getCompound(DYE_KEY)).orElse(ItemStack.EMPTY)
+                ? ItemStack.of(nbt.getCompound(DYE_KEY))
                 : ItemStack.EMPTY;
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
-        return saveWithoutMetadata(registryLookup);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Nullable
