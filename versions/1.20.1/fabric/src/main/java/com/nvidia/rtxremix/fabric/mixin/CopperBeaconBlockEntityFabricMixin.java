@@ -7,6 +7,7 @@ package com.nvidia.rtxremix.fabric.mixin;
 import com.nvidia.rtxremix.minecraft.block.CopperBeaconBlockEntity;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.FriendlyByteBuf;
 import org.spongepowered.asm.mixin.Mixin;
 
 /** Adds Fabric's menu-opening payload contract to the shared block entity. */
@@ -20,8 +21,7 @@ abstract class CopperBeaconBlockEntityFabricMixin
      * merged class and delegate the erased ABI entry to the canonical method.
      */
     @Override
-    public Object getScreenOpeningData(ServerPlayer player) {
-        return ((CopperBeaconBlockEntity) (Object) this)
-                .getScreenOpeningData(player);
+    public void writeScreenOpeningData(ServerPlayer player, FriendlyByteBuf buf) {
+        buf.writeBlockPos(((CopperBeaconBlockEntity) (Object) this).getBlockPos());
     }
 }
