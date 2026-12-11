@@ -6,6 +6,7 @@ package com.nvidia.rtxremix.minecraft.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -40,6 +41,10 @@ public final class CopperBeaconScreenHandler extends AbstractContainerMenu {
             throw new IllegalStateException("Copper Beacon menu type is already installed");
         }
         TYPE = type;
+    }
+
+    public CopperBeaconScreenHandler(int syncId, Inventory playerInventory, FriendlyByteBuf data) {
+        this(syncId, playerInventory, new CopperBeaconScreenData(data.readBlockPos()));
     }
 
     public CopperBeaconScreenHandler(
