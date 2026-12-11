@@ -35,13 +35,12 @@ repositories {
 loom {
     accessWidenerPath = file('src/main/resources/rtx-remix-renderer.accesswidener')
 
-    // Loom 1.15+ disabled the mixin annotation processor by default. We use
-    // mixins extensively (see the selected Minecraft module's mixin config),
-    // so explicitly opt back into the legacy AP via the `mixin` extension's
-    // useLegacyMixinAp flag. The previous defaultRefmapName setting is no
-    // longer needed. Without it, Loom derives the refmap name from the
-    // project; our mixins.json doesn't reference the refmap by literal name,
-    // so the auto-derived name works fine.
+    // Loom 1.6.x (the pinned MC 1.20.1 toolchain) uses the classic
+    // Mixin annotation processor and requires an explicit refmap name.
+    // Do not use Loom 1.15+'s useLegacyMixinAp option here.
+    mixin {
+        defaultRefmapName = "rtx-remix-renderer.refmap.json"
+    }
     runs {
         client {
             // Keep in sync with RECOMMENDED_JVM_ARGS in packaging/installer.ps1.
