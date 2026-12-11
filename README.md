@@ -248,3 +248,14 @@ The 1.20.1 tree is a staged source baseline, not yet a verified Minecraft 1.20.1
 ```
 
 Do not treat successful unit tests or jar creation as proof that runtime rendering works; Mixin application and native graphics handoff require client testing.
+
+
+## Fabric Loader incompatibility troubleshooting
+
+If Fabric reports that this mod requires Minecraft 1.21.1 / Java 21 or that Fabric API 0.116.10+1.21.1 is installed, the game is loading the upstream 1.21.1 artifact or a 1.21.1 Fabric API dependency—not a correctly built 1.20.1 port. Remove the old RTX Remix jar and incompatible Fabric API/convention-tags jars from the instance, then use a build explicitly selected for Minecraft 1.20.1 and Fabric:
+
+```powershell
+.\\gradlew.bat build test -PmcVersion=1.20.1 -Ploader=fabric
+```
+
+Use Minecraft 1.20.1 with Java 17 and Fabric API for 1.20.1 (the catalog pins 0.92.2+1.20.1). Do not install Fabric API 0.116.10+1.21.1 or Fabric Convention Tags v2 2.12.0+c3656daa19 in this instance. Check the built jar's `fabric.mod.json`: Minecraft dependency must be `[1.20.1,1.20.2)` and Java `>=17`. This fixes dependency selection only; it does not establish that the mod's code or Remix runtime is compatible with 1.20.1.
