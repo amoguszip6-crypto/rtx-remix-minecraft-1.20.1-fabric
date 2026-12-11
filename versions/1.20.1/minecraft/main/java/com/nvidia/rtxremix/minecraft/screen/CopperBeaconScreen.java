@@ -255,7 +255,7 @@ public final class CopperBeaconScreen extends AbstractContainerScreen<CopperBeac
                 width,
                 Component.translatable(labelKey),
                 Component.translatable(labelKey + ".tip"),
-                Math.clamp(toSlider.applyAsDouble(current), 0.0, 1.0),
+                Math.max(0.0, Math.min(1.0, toSlider.applyAsDouble(current))),
                 fromSlider,
                 valueText,
                 value -> queue(field, value.floatValue()),
