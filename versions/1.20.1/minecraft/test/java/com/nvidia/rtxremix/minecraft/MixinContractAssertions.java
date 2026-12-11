@@ -162,13 +162,14 @@ public final class MixinContractAssertions {
 
     private static boolean containsInstruction(MethodNode method, String target) {
         for (AbstractInsnNode instruction : method.instructions) {
-            String selector = switch (instruction) {
-                case MethodInsnNode call -> "L" + call.owner + ";" + call.name + call.desc;
-                case FieldInsnNode field ->
-                        "L" + field.owner + ";" + field.name + ":" + field.desc;
-                case TypeInsnNode type -> "L" + type.desc + ";";
-                default -> null;
-            };
+            String selector = null;
+            if (instruction instanceof MethodInsnNode call) {
+                selector = "L" + call.owner + ";" + call.name + call.desc;
+            } else if (instruction instanceof FieldInsnNode field) {
+                selector = "L" + field.owner + ";" + field.name + ":" + field.desc;
+            } else if (instruction instanceof TypeInsnNode type) {
+                selector = "L" + type.desc + ";";
+            }
             if (target.equals(selector)) {
                 return true;
             }
