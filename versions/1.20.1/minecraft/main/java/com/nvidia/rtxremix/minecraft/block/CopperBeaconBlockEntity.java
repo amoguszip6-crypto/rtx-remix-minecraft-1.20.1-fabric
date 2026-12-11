@@ -477,6 +477,6 @@ public final class CopperBeaconBlockEntity extends BlockEntity
     }
 
     private static float finiteClamped(float value, float minimum, float maximum, float fallback) {
-        return Float.isFinite(value) ? Math.clamp(value, minimum, maximum) : fallback;
+        return Float.isFinite(value) ? Math.max(minimum, Math.min(maximum, value)) : fallback;
     }
 }
