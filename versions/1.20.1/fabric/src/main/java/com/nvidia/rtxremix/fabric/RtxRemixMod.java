@@ -6,6 +6,7 @@ package com.nvidia.rtxremix.fabric;
 
 import com.nvidia.rtxremix.minecraft.MinecraftClientRuntime;
 import com.nvidia.rtxremix.minecraft.MinecraftNetworking;
+import com.nvidia.rtxremix.minecraft.MinecraftPlatform;
 import com.nvidia.rtxremix.minecraft.MinecraftParticleHooks;
 import com.nvidia.rtxremix.minecraft.MinecraftRuntime;
 import com.nvidia.rtxremix.minecraft.MinecraftTerrainHooks;
@@ -62,7 +63,7 @@ public final class RtxRemixMod implements ClientModInitializer {
                 WaterRapidParticleSpawner::spawnRandomDisplayParticles);
         MinecraftNetworking.installClientSender(payload -> {
             ResourceLocation channel = new ResourceLocation(
-                    "rtx-remix-renderer", "copper_beacon_update");
+                    MinecraftPlatform.RESOURCE_NAMESPACE, "copper_beacon_update");
             if (ClientPlayNetworking.canSend(channel)) {
                 var buf = PacketByteBufs.create();
                 buf.writeVarInt(payload.syncId());
