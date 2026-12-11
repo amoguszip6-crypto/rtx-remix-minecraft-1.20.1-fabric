@@ -42,6 +42,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 
@@ -60,8 +61,14 @@ public final class RtxRemixMod implements ClientModInitializer {
         MinecraftParticleHooks.install(
                 WaterRapidParticleSpawner::spawnRandomDisplayParticles);
         MinecraftNetworking.installClientSender(payload -> {
-            if (ClientPlayNetworking.canSend(CopperBeaconUpdatePayload.ID)) {
-                ClientPlayNetworking.send(payload);
+            ResourceLocation channel = new ResourceLocation(
+                    "rtx-remix-renderer", "copper_beacon_update");
+            if (ClientPlayNetworking.canSend(channel)) {
+                var buf = PacketByteBufs.create();
+                buf.writeVarInt(payload.syncId());
+                buf.writeVarInt(payload.field().ordinal());
+                buf.writeFloat(payload.value());
+                ClientPlayNetworking.send(channel, buf);
             }
         });
 
@@ -170,8 +177,7 @@ public final class RtxRemixMod implements ClientModInitializer {
                 .registerReloadListener(new SimpleSynchronousResourceReloadListener() {
                     @Override
                     public ResourceLocation getFabricId() {
-                        return ResourceLocation.fromNamespaceAndPath(
-                                RtxRemixCommonMod.MOD_ID, "atlas_reload");
+                        return new ResourceLocation(RtxRemixCommonMod.MOD_ID, "atlas_reload");
                     }
 
                     @Override
