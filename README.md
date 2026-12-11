@@ -227,3 +227,24 @@ MICROSOFT. Minecraft is a trademark of Mojang Synergies AB.
 
 NVIDIA, GeForce, and RTX are trademarks and/or registered trademarks of NVIDIA
 Corporation in the U.S. and other countries.
+
+
+## Port audit — current status
+
+The 1.20.1 tree is a staged source baseline, not yet a verified Minecraft 1.20.1 implementation. The shared Java source is compiled with the selected target's `--release` value, and the Fabric target is selected via the catalog; that does not prove Minecraft/Fabric API or Mixin compatibility.
+
+### Required verification before calling this port runnable
+
+- Run the Windows CI matrix for `mcVersion=1.20.1`, `loader=fabric` and resolve Java compile errors against official 1.20.1 mappings.
+- Audit every required Mixin target/injection point against 1.20.1 bytecode; treat missing or shifted injections as rendering/capture blockers, not ignorable warnings.
+- Verify Fabric API calls and metadata against Fabric API 0.92.2+1.20.1 and Loader 0.15.11.
+- Verify native DLL/JNI bridge, runtime payload, graphics interop, and package layout on Windows with an NVIDIA RTX GPU.
+- Smoke-test startup, world load, geometry capture, material/texture capture, Remix runtime activation, and graceful disable/fallback in-game.
+
+### Build command
+
+```powershell
+.\\gradlew.bat build test -PmcVersion=1.20.1 -Ploader=fabric
+```
+
+Do not treat successful unit tests or jar creation as proof that runtime rendering works; Mixin application and native graphics handoff require client testing.
