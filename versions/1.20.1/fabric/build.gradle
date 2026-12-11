@@ -39,7 +39,7 @@ loom {
     // Mixin annotation processor and requires an explicit refmap name.
     // Do not use Loom 1.15+'s useLegacyMixinAp option here.
     mixin {
-        defaultRefmapName = "rtx-remix-renderer.refmap.json"
+        defaultRefmapName = "rtx-remix-renderer-refmap.json"
     }
     runs {
         client {
